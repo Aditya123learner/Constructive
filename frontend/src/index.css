@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-jcb-black font-sans;
+  }
+  * { box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #F5F5F5; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+}
+
+@layer components {
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-jcb-yellow hover:bg-jcb-yellow-dark text-jcb-black font-bold px-4 py-2 rounded-lg transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed shadow-md hover:shadow-lg active:scale-95;
+  }
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-100 text-jcb-black font-medium px-4 py-2 rounded-lg border border-gray-200 transition-all duration-150 shadow-sm hover:shadow-md;
+  }
+  .btn-danger {
+    @apply bg-red-500 hover:bg-red-600 text-white font-medium px-4 py-2 rounded-lg transition-all duration-150 shadow-sm;
+  }
+
+  /* Cards — white with 3D depth shadow */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E8E8E8;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.06), 0 16px 40px rgba(0,0,0,0.10);
+    transform: translateY(-2px);
+  }
+
+  /* 3D stat card variant */
+  .card-3d {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border: 1px solid #E0E0E0;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 6px 6px 12px #d1d1d1, -4px -4px 10px #ffffff;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .card-3d:hover {
+    box-shadow: 8px 8px 16px #c8c8c8, -6px -6px 14px #ffffff;
+    transform: translateY(-3px);
+  }
+
+  /* Form inputs */
+  .input {
+    @apply bg-white border border-gray-200 text-jcb-black rounded-lg px-3 py-2 w-full transition-all duration-150 placeholder-gray-400;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .input:focus {
+    outline: none;
+    border-color: #FFD000;
+    box-shadow: 0 0 0 3px rgba(255, 208, 0, 0.25), inset 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .label {
+    @apply block text-sm font-semibold text-jcb-black mb-1;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  /* Yellow accent bar — left border on important cards */
+  .card-accent {
+    border-left: 4px solid #FFD000;
+  }
+
+  /* Section headers */
+  .section-title {
+    @apply text-lg font-bold text-jcb-black mb-4 flex items-center gap-2;
+  }
+}
+
+/* Splash screen animations */
+@keyframes splashFade {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes splashBar {
+  0% { width: 0%; }
+  60% { width: 75%; }
+  100% { width: 100%; }
+}
+@keyframes splashSlideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.splash-animate { animation: splashFade 0.4s ease forwards; }
+.splash-bar { animation: splashBar 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.splash-text { animation: splashSlideUp 0.5s ease 0.2s both; }
